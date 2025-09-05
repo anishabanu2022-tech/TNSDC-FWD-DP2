@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Digital Portfolio</title>
+  <style>
+    /* ===== Global Styles ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: #0f172a;
+      color: #f1f5f9;
+      line-height: 1.6;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    section {
+      padding: 20px 10%;
+      min-height: 100vh;
+    }
+
+    /* ===== Header ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 0px 10%;
+      background: rgba(15, 23, 42, 0.95);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+    header h1 {
+      font-size: 1.5rem;
+      color: #38bdf8;
+    }
+    nav ul {
+      display: flex;
+      gap: 5px;
+      list-style: none;
+    }
+    nav ul li a {
+      color: #f1f5f9;
+      transition: 0.3s;
+    }
+    nav ul li a:hover {
+      color: #38bdf8;
+    }
+
+    /* ===== Hero Section ===== */
+    #hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    #hero h2 {
+      font-size: 10rem;
+      margin-bottom: 60px;
+    }
+    #hero p {
+      font-size: 1.8rem;
+      margin-bottom: 5px;
+    }
+    #hero button {
+      padding: 10px ;
+      border: none;
+      background: #38bdf8;
+      color: #0f172a;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #hero button:hover {
+      background: #0ea5e9;
+    }
+
+    /* ===== About Section ===== */
+    #about {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    #about h2 {
+      font-size: 5rem;
+      margin-bottom: 10px;
+    }
+    #about p {
+      max-width: 600px;
+    }
+
+    /* ===== Projects Section ===== */
+    #projects {
+      text-align: center;
+    }
+    #projects h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+    .project {
+      background: #1e293b;
+      padding: 10px;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+    .project:hover {
+      transform: translateY(-5px);
+    }
+/* ===== Skills Section ===== */
+#skills {
+  padding: 60px 20px;
+  background: #0f172a;
+  color: #fff;
+  text-align: center;
+}
+
+#skills h2 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 10px;
+  margin: auto;
+}
+
+.skill-category {
+  background: #1c1c1c;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.skill-category:hover {
+  transform: translateY(-5px);
+  background: #222;
+}
+
+.skill-category h3 {
+  font-size: 1.3rem;
+  color: #f39c12;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #333;
+  padding-bottom: 8px;
+}
+
+.skill-category ul {
+  list-style: none;
+  padding: 0;
+}
+
+.skill-category ul li {
+  margin: 8px 0;
+  font-size: 1rem;
+  color: #ddd;
+  position: relative;
+  padding-left: 15px;
+}
+
+.skill-category ul li::before {
+  content: "•";
+  color: #f39c12;
+  position: absolute;
+  left: 0;
+}
+/* ===== Achievements Section ===== */
+#achievements {
+  padding: 60px 20px;
+  background:  #0f172a;
+  color: #fff;
+  text-align: center;
+}
+
+#achievements h2 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+   color: #f1f5f9; 
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+/* Card Style */
+.achievement-card {
+  max-width: 800px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #1e293b;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.achievement-card:hover {
+  transform: translateY(-5px);
+  background: #222;
+}
+
+.achievement-card img {
+  width: 200px;
+  height: auto;
+  border-radius: 10px;
+  border: 3px solid #f39c12;
+}
+
+.achievement-info {
+  text-align: left;
+}
+
+.achievement-info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #f39c12;
+}
+
+.achievement-info p {
+  font-size: 1rem;
+  color: #ddd;
+}
+
+
+    /* ===== Contact Section ===== */
+    #contact {
+      text-align: center;
+    }
+    #contact h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    form input, form textarea {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    }
+    form button {
+      padding: 10px;
+      background: #38bdf8;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: #0f172a;
+      font-weight: bold;
+    }
+    form button:hover {
+      background: #0ea5e9;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #1e293b;
+      margin-top: 20px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background: #1e293b;
+        position: absolute;
+        top: 60px;
+        right: 10%;
+        padding: 10px;
+        display: none;
+      }
+      nav ul.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+        cursor: pointer;
+      }
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      color: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>My Portfolio</h1>
+    <div class="menu-toggle">☰</div>
+    <nav>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero">
+    <h1>Hello, I'm anisha 👋</h1>
+    <p>Aspiring Web Developer | Building Creative Websites</p>
+    <button onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+  </section>
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I'm a passionate web developer with experience in HTML, CSS, and JavaScript.
+      I enjoy crafting clean, responsive, and interactive websites.
+    </p>
+  </section>
+  <!-- Projects -->
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="project-grid">
+      <div class="project">
+        <h3>Portfolio Website</h3>
+        <p>A responsive personal portfolio built with HTML, CSS, and JS.</p>
+      </div>
+      <div class="project">
+        <h3>Landing Page</h3>
+        <p>Creative landing page design for a startup.</p>
+      </div>
+      <div class="project">
+        <h3>JavaScript App</h3>
+        <p>A fun interactive application made with vanilla JS.</p>
+      </div>
+    </div>
+  </section>
+  <!--skills-->
+<section id="skills">
+  <h2>my skills</h2>
+  <div class="skills-grid">
+    <div class="skills">
+      <h3>Programming Languages:<h3>
+<p>•	Core Java, Java 8<p>
+<div class="skills">
+  <h3>front-end frameworks</h3>
+  <p>• HTML, CSS</p>
+</div>
+<div class="skills">
+  <h3>back-end framework</h3>
+  <p>•JDBC,servlet,jsp,Microservice</p>
+</div>
+<div class="skills">
+  <h3>Database</h3>
+  <p>•MySQL</p>
+</div>
+<div class="skills">
+<h3>Soft skill</h3>
+<p>• Problem Solving,Teamwork.</p>
+</div>
+</div>
+</section>
+<!--achievements-->
+<section id="achievements">
+  <h2>achievements in web development</h2>
+<div class="achievements-grid">
+<div class="achievements">
+<p>i got 2nd prize in web designing in an intercollagiate competition</p>
+<img src="web design.jpg" width="200"
+</div>
+</div>
+</section>
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <p id="formMessage"></p>
+  </section>
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 anisha banu. All Rights Reserved.</p>
+  </footer>
+  <!-- JavaScript -->
+  <script>
+    // Toggle Menu (Mobile)
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('nav ul');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    // Contact Form Submission
+    const form = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formMessage.textContent = "✅ Thank you! Your message has been sent.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
